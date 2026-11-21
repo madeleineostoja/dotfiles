@@ -11,6 +11,7 @@ cask "font-monaspice-nerd-font"
 # Apps
 cask "helium-browser"
 cask "notion"
+cask "linear"
 cask "todoist-app"
 cask "iina"
 cask "affinity"
