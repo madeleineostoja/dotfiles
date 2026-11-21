@@ -71,3 +71,5 @@ tab-rule = 'agent="pi" icon="robot"'
 tab-rule = 'command="lg" icon="git-branch"'
 details-panel-width = 260
 sidebar-width = 260
+
+autocomplete-tab-resolve-path = true
