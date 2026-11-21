@@ -9,7 +9,8 @@ local apps = {
   e = "com.apple.mail",
   m = "com.apple.music",
   n = "notion.id",
-  d = "com.todoist.mac.Todoist"
+  d = "com.todoist.mac.Todoist",
+  l = "com.linear"
 }
 
 for key, bundleID in pairs(apps) do
