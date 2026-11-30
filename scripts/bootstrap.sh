@@ -52,6 +52,5 @@ read -r
 if ! gh auth status --hostname github.com >/dev/null 2>&1; then
   gh auth login --hostname github.com --git-protocol https --web
 fi
-gh auth setup-git
 
 printf 'Bootstrap complete. Finish the GUI and App Store steps in README.md.\n'

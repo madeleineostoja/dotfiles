@@ -35,6 +35,10 @@
       };
 
       init.defaultBranch = "main";
+      credential."https://github.com".helper = [
+        "" # Clear inherited helpers for this host.
+        "!${lib.getExe pkgs.gh} auth git-credential"
+      ];
 
       core = {
         pager = "delta";
