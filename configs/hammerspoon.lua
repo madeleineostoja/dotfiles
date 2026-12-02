@@ -2,7 +2,7 @@ local hyper = { "cmd", "ctrl", "alt", "shift" }
 
 local apps = {
   t = "io.appmakes.otty",
-  a = "com.apple.Safari.WebApp.56D26895-5BD7-45A2-9BD9-F9138E0DE561",
+  a = "com.openai.codex",
   x = "dev.zed.Zed",
   b = "net.imput.helium",
   w = "com.apple.Safari",
