@@ -1,9 +1,11 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 {
   home.sessionVariables = {
     GH_COLOR_LABELS = "1";
     MANPAGER = "sh -c 'col -bx | bat -l man -p'";
+    # Use the existing sandbox-writable store without probing parent directories.
+    PNPM_CONFIG_STORE_DIR = "${config.home.homeDirectory}/Library/pnpm/store";
     RG_COLORS = lib.concatStringsSep ":" [
       "path:fg:0x8a,0xad,0xf4"
       "line:fg:0xa6,0xda,0x95"
