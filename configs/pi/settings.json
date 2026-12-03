@@ -38,7 +38,7 @@
     "openai-codex/gpt-6-luna": "xhigh"
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.4"
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.5"
   },
   "notices": {
     "cacheMisses": true,
