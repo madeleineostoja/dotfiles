@@ -13,8 +13,10 @@ cask "helium-browser"
 cask "notion"
 cask "linear"
 cask "todoist-app"
+cask "chatgpt"
 cask "iina"
 cask "affinity"
+cask "open-design"
 cask "steam"
 
 # Development
