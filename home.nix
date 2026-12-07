@@ -55,12 +55,12 @@ in
     dust
     gh
     sysCommand
-    supabase-cli # TODO: Remove
   ];
 
   # Config files
   home.file = {
-    ".config/otty".source = mkLink "configs/otty";
+    ".config/rex/themes/catppuccin-${config.catppuccin.flavor}.conf".source =
+      "${config.catppuccin.sources.ghostty}/catppuccin-${config.catppuccin.flavor}.conf";
     ".hammerspoon/init.lua".source = mkLink "configs/hammerspoon.lua";
     ".config/zed/settings.json".source = mkLink "configs/zed/settings.json";
     ".config/zed/keymap.json".source = mkLink "configs/zed/keymap.json";

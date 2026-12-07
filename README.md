@@ -45,7 +45,7 @@ Open Safari → Settings → Extensions and manually enable Wipr 2, Sink It for 
 ### Privacy, trust, and GUI permissions
 
 - **Hyperkey** — grant Accessibility permission and enable “Caps Lock as Hyper”.
-- **Hammerspoon** — grant Accessibility permission and enable Launch at Login. Its configuration loads automatically.
+- **Hammerspoon** — grant Accessibility permission and enable Launch at Login. Hyper+T opens Rex.
 - **Rectangle** — grant Accessibility permission and enable Launch at Login.
 - **BetterDisplay** — grant the permissions it requests and enable Launch at Login as needed. Do not use MonitorControl.
 - **Pearcleaner** — enable Sentinel in its settings, then use Remaining Files for occasional orphan cleanup.
@@ -58,6 +58,20 @@ Create three Spaces in Mission Control, then configure these shortcuts in System
 | Switch to Desktop 1–3 | Hyper+1–3 | Mission Control |
 
 Pi asks before trusting projects and Zed does not trust all worktrees. Before using Worktrunk, open `~/Code` as the parent directory in each application and trust it once; current and future worktrees below that directory then share the intended parent trust boundary.
+
+### Rex and Leaf
+
+When replacing Otty, run `sys sync` from Terminal.app: Brewfile reconciliation removes Otty with `--zap`, including its app data. Save anything you want to keep first.
+
+In Rex, import `~/.config/rex/themes/catppuccin-macchiato.conf` under **Settings → Themes**. Set the terminal font to **MonaspiceNe Nerd Font**, 15 pt, enable ligatures, and set the left Option key to send Alt.
+
+Run `leaf rex install` once on each Mac to add Leaf to Rex’s command palette. Leaf writes its machine-specific plugin setup to `~/.config/rex/init.lua`, so that file stays local. Add the following line there for the sidebar shortcut, then run `rex config reload`:
+
+```lua
+rex.bind("cmd+b", "client.sidebar.toggle")
+```
+
+For Cmd-click Markdown previews beside the current pane, run `leaf rex links on`. This also makes Leaf the macOS default Markdown opener; `leaf rex links off` restores the previous default.
 
 ## Maintenance
 

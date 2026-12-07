@@ -20,7 +20,9 @@ cask "open-design"
 cask "steam"
 
 # Development
-cask "otty"
+cask "rex-app"
+tap "deepanshumishraa/tap"
+brew "deepanshumishraa/tap/leaf", trusted: true
 cask "zed"
 cask "orbstack"
 cask "godot"

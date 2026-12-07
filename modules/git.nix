@@ -1,16 +1,7 @@
 { lib, pkgs, ... }:
 
 {
-  home.packages = with pkgs; [
-    hunk
-    worktrunk
-  ];
-
-  xdg.configFile."hunk/config.toml".text = ''
-    theme = "catppuccin-macchiato"
-    mode = "split"
-    agent_notes = true
-  '';
+  home.packages = [ pkgs.worktrunk ];
 
   programs.zsh.initContent = lib.mkBefore ''
     eval "$(${lib.getExe pkgs.worktrunk} config shell init zsh)"
@@ -54,10 +45,6 @@
       };
       fetch.prune = true;
       rerere.enabled = true;
-    };
-    iniContent.pager = {
-      diff = lib.mkForce "hunk pager";
-      show = lib.mkForce "hunk pager";
     };
   };
 
