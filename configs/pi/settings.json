@@ -27,7 +27,6 @@
   },
   "theme": "catppuccin-macchiato",
   "tuiMode": "fullscreen",
-  "editorPaddingX": 1,
   "packages": [
     "git:github.com/madeleineostoja/pipkin",
     "npm:pi-catppuccin",
