@@ -63,7 +63,7 @@ Pi asks before trusting projects and Zed does not trust all worktrees. Before us
 
 When replacing Otty, run `sys sync` from Terminal.app: Brewfile reconciliation removes Otty with `--zap`, including its app data. Save anything you want to keep first.
 
-In Rex, import `~/.config/rex/themes/catppuccin-macchiato.conf` under **Settings → Themes**. Set the terminal font to **MonaspiceNe Nerd Font**, 15 pt, enable ligatures, and set the left Option key to send Alt.
+In Rex, import `~/.config/rex/themes/catppuccin-macchiato.conf` under **Settings → Themes**. Set the terminal font to **Monaspace Neon**, 14.5 pt, disable ligatures, and set the left Option key to send Alt. Under **Settings → Interface → Pane Padding**, set **Fill Padding with Program Colors** to **Off**.
 
 Run `leaf rex install` once on each Mac to add Leaf to Rex’s command palette. Leaf writes its machine-specific plugin setup to `~/.config/rex/init.lua`, so that file stays local. Add the following line there for the sidebar shortcut, then run `rex config reload`:
 
