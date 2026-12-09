@@ -1,6 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.2-sol",
   "defaultThinkingLevel": "high",
@@ -38,7 +38,7 @@
     "openai-codex/gpt-6-luna": "xhigh"
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.5"
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.0"
   },
   "notices": {
     "cacheMisses": true,
