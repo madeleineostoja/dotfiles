@@ -21,8 +21,6 @@ cask "steam"
 
 # Development
 cask "rex-app"
-tap "deepanshumishraa/tap"
-brew "deepanshumishraa/tap/leaf", trusted: true
 cask "zed"
 cask "orbstack"
 cask "godot"
