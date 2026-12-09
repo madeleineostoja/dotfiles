@@ -97,7 +97,7 @@ Use `sys update --shell` for only Nix and mise, or `sys update --apps` for only 
 
 ### Pi
 
-Pi is installed through mise as `npm:@earendil-works/pi-coding-agent`, using mise-managed Node rather than a Nix-bundled runtime. `sys update --shell` upgrades it with the other mise tools. Run `pi update --extensions` separately to update installed Pi extensions.
+Pi is installed through mise as `npm:@earendil-works/pi-coding-agent`, using mise-managed Node rather than a Nix-bundled runtime. Run `pi update` to upgrade only Pi through mise, or `sys update --shell` to upgrade it with the other mise tools. Run `pi update --extensions` separately to update installed Pi extensions.
 
 To migrate an existing Nix installation, run `sys sync --shell`. This removes the Home Manager package and installs Pi through mise. Open a new shell afterward. Configuration, credentials, sessions, and extensions in `~/.pi/agent/` are preserved.
 

@@ -21,6 +21,7 @@
   "collapseChangelog": true,
   "quietStartup": true,
   "enableInstallTelemetry": false,
+  "selfUpdateCommand": ["mise", "upgrade", "--global", "npm:@earendil-works/pi-coding-agent"],
   "defaultProjectTrust": "ask",
   "terminal": {
     "showTerminalProgress": true
