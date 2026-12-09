@@ -70,11 +70,10 @@ in
     ".pi/agent/mcp.json".source = mkLink "configs/pi/mcp.json";
     ".pi/agent/keybindings.json".source = mkLink "configs/pi/keybindings.json";
     ".pi/agent/pipkin/config.json".source = mkLink "configs/pi/pipkin.json";
-    ".pi/agent/AGENTS.md".source = "${agents}/AGENTS.md";
-    ".pi/agent/skills" = {
-      source = "${agents}/skills";
+    ".pi/agent/extensions/subagent/config.json".source = mkLink "configs/pi/subagent.json";
+    ".pi/agent" = {
+      source = "${agents}";
       recursive = true;
     };
-    ".pi/agent/pipkin/agents".source = "${agents}/subagents";
   };
 }

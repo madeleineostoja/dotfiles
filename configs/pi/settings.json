@@ -30,15 +30,34 @@
   "packages": [
     "git:github.com/madeleineostoja/pipkin",
     "npm:pi-catppuccin",
-    "npm:@narumitw/pi-usage"
+    "npm:@narumitw/pi-usage",
+    {
+      "source": "npm:pi-subagents@0.90.0",
+      "prompts": [],
+      "skills": []
+    }
   ],
+  "subagents": {
+    "disableBuiltins": true,
+    "agentOverrides": {
+      "explore": {
+        "model": "openai-codex/gpt-6-luna",
+        "thinking": "xhigh"
+      },
+      "review": {
+        "model": "openai-codex/gpt-6.2-astra",
+        "thinking": "medium"
+      }
+    }
+  },
   "modelThinkingLevels": {
     "openai-codex/gpt-6.2-astra": "medium",
     "openai-codex/gpt-6.2-sol": "high",
     "openai-codex/gpt-6-luna": "xhigh"
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.0"
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.1",
+    "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0"
   },
   "notices": {
     "cacheMisses": true,
