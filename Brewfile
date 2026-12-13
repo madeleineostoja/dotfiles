@@ -6,7 +6,6 @@ mas "Adobe Lightroom", id: 1451544217
 
 # Fonts
 cask "font-monaspace"
-cask "font-monaspice-nerd-font"
 
 # Apps
 cask "helium-browser"
@@ -14,10 +13,11 @@ cask "notion"
 cask "linear"
 cask "todoist-app"
 cask "chatgpt"
-cask "iina"
 cask "affinity"
 cask "open-design"
 cask "steam"
+tap "risenxxx/tap"
+cask "risenxxx/tap/frame-player"
 
 # Development
 cask "rex-app"
