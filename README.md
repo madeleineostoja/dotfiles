@@ -57,20 +57,6 @@ Create three Spaces in Mission Control, then configure these shortcuts in System
 | --- | --- | --- |
 | Switch to Desktop 1–3 | Hyper+1–3 | Mission Control |
 
-Pi asks before trusting projects and Zed does not trust all worktrees. Before using Worktrunk, open `~/Code` as the parent directory in each application and trust it once; current and future worktrees below that directory then share the intended parent trust boundary.
-
-### Rex
-
-When replacing Otty, run `sys sync` from Terminal.app: Brewfile reconciliation removes Otty with `--zap`, including its app data. Save anything you want to keep first.
-
-In Rex, import `~/.config/rex/themes/catppuccin-macchiato.conf` under **Settings → Themes**. Set the terminal font to **Monaspace Neon**, 14.5 pt, disable ligatures, and set the left Option key to send Alt. Under **Settings → Interface → Pane Padding**, set **Fill Padding with Program Colors** to **Off**.
-
-For the sidebar shortcut, add the following line to `~/.config/rex/init.lua`, then run `rex config reload`:
-
-```lua
-rex.bind("cmd+b", "client.sidebar.toggle")
-```
-
 ## Maintenance
 
 ### Weekly
@@ -111,14 +97,16 @@ This removes stale Homebrew artifacts and cache files, then optimises the Nix st
 
 ### Command boundaries
 
-- `sys sync` reconciles applications, updates the `agents` input in `flake.lock`, applies Home Manager, and installs and prunes mise tools.
+- `sys sync` runs both the shell and application syncs.
 - `sys sync --apps` reconciles only the Brewfile's Homebrew and MAS declarations.
-- `sys sync --shell` updates the `agents` input, applies Home Manager, and installs and prunes mise tools.
+- `sys sync --shell` updates the `agents` and `rex-extensions` inputs, applies Home Manager, and installs and prunes mise tools.
 - `sys update` performs the complete quarterly update.
 - `sys update --apps` updates Homebrew, upgrades Homebrew and MAS applications, and reconciles the Brewfile.
 - `sys update --shell` updates every Nix input, applies Home Manager, and installs and upgrades mise tools.
 - Both sync and update accept `--shell --apps` together.
 - `sys cleanup` reclaims disk space without updating or reconciling dependencies.
+
+After updating Rex extensions, run `rex config check && rex config reload` to load them in a running Rex server.
 
 To roll back a Home Manager generation without updating inputs:
 

@@ -1,0 +1,7 @@
+#:schema https://worktrunk.dev/schema/user-config.json
+
+worktree-path = "~/.worktrees/{{ repo }}/{{ branch | sanitize }}"
+
+[merge]
+commit = false
+squash = false

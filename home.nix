@@ -3,6 +3,7 @@
   pkgs,
   user,
   agents,
+  rex-extensions,
   ...
 }:
 
@@ -59,11 +60,15 @@ in
 
   # Config files
   home.file = {
+    ".config/rex/init.lua".source = mkLink "configs/rex.lua";
+    ".config/rex/annotate".source = "${rex-extensions}/extensions/annotate";
+    ".config/rex/worktrees".source = "${rex-extensions}/extensions/worktrees";
     ".config/rex/themes/catppuccin-${config.catppuccin.flavor}.conf".source =
       "${config.catppuccin.sources.ghostty}/catppuccin-${config.catppuccin.flavor}.conf";
     ".hammerspoon/init.lua".source = mkLink "configs/hammerspoon.lua";
     ".config/zed/settings.json".source = mkLink "configs/zed/settings.json";
     ".config/zed/keymap.json".source = mkLink "configs/zed/keymap.json";
+    ".config/worktrunk/config.toml".source = mkLink "configs/worktrunk.toml";
 
     # Pi
     ".pi/agent/settings.json".source = mkLink "configs/pi/settings.json";

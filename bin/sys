@@ -28,7 +28,7 @@ Filters for sync and update:
   --shell   Apply Home Manager and sync mise tools; update also upgrades both.
   --apps    Reconcile Homebrew and Mac App Store applications; update also upgrades them.
 
-Sync advances only the agents input; update advances all Nix inputs.
+Sync advances only the agents and rex-extensions inputs; update advances all Nix inputs.
 With no filters, both commands run both scopes.
 EOF
 }
@@ -119,7 +119,7 @@ apply_home_manager() {
 }
 
 sync_shell() {
-  quiet_step "Updating agents input" nix flake update agents --flake "path:$REPO_DIR"
+  quiet_step "Updating agents and Rex extensions" nix flake update agents rex-extensions --flake "path:$REPO_DIR"
   apply_home_manager
   quiet_step "Syncing mise tools" bash -c "mise install -C \"\$HOME\" && mise prune --yes -C \"\$HOME\""
 }

@@ -11,6 +11,10 @@
       url = "github:madeleineostoja/agents";
       flake = false;
     };
+    rex-extensions = {
+      url = "github:madeleineostoja/rex-extensions";
+      flake = false;
+    };
     catppuccin = {
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -23,6 +27,7 @@
       home-manager,
       catppuccin,
       agents,
+      rex-extensions,
       ...
     }:
     let
@@ -46,7 +51,7 @@
           catppuccin.homeModules.catppuccin
         ];
         extraSpecialArgs = {
-          inherit user agents;
+          inherit user agents rex-extensions;
         };
       };
     };
