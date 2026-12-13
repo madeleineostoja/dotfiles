@@ -1,9 +1,8 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.2-sol",
-  "defaultThinkingLevel": "high",
   "defaultTools": [
     "+codemode",
     "+tool_search"
@@ -12,20 +11,26 @@
     "mode": "on"
   },
   "enabledModels": [
-    "openai-codex/gpt-6.2-astra",
+    "openai-codex/gpt-6.3-astra",
     "openai-codex/gpt-6.2-sol"
   ],
+  "modelThinkingLevels": {
+    "openai-codex/gpt-6.3-astra": "medium",
+    "openai-codex/gpt-6.2-sol": "high"
+  },
   "hideThinkingBlock": true,
   "steeringMode": "all",
   "followUpMode": "all",
   "collapseChangelog": true,
   "quietStartup": true,
   "enableInstallTelemetry": false,
-  "selfUpdateCommand": ["mise", "upgrade", "--global", "npm:@earendil-works/pi-coding-agent"],
+  "selfUpdateCommand": [
+    "mise",
+    "upgrade",
+    "--global",
+    "npm:@earendil-works/pi-coding-agent"
+  ],
   "defaultProjectTrust": "ask",
-  "terminal": {
-    "showTerminalProgress": true
-  },
   "theme": "catppuccin-macchiato",
   "tuiMode": "fullscreen",
   "packages": [
@@ -38,6 +43,12 @@
       "skills": []
     }
   ],
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
   "subagents": {
     "disableBuiltins": true,
     "agentOverrides": {
@@ -51,19 +62,8 @@
       }
     }
   },
-  "modelThinkingLevels": {
-    "openai-codex/gpt-6.2-astra": "medium",
-    "openai-codex/gpt-6.2-sol": "high",
-    "openai-codex/gpt-6-luna": "xhigh"
-  },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.1",
     "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0"
-  },
-  "notices": {
-    "cacheMisses": true,
-    "cacheWarming": true,
-    "compactionCosts": true,
-    "reasoningDrops": true
   }
 }
