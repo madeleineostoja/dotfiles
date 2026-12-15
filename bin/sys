@@ -25,7 +25,8 @@ Commands:
   cleanup   Reclaim disk space from package stores and caches.
 
 Filters for sync and update:
-  --shell   Apply Home Manager and sync mise tools; update also upgrades both.
+  --shell   Apply Home Manager, reload Rex if running, and sync mise tools.
+            Update also upgrades Nix inputs and mise tools.
   --apps    Reconcile Homebrew and Mac App Store applications; update also upgrades them.
 
 Sync advances only the agents and rex-extensions inputs; update advances all Nix inputs.
@@ -114,8 +115,21 @@ reconcile_apps() {
   quiet_step "Reconciling Brewfile" brew bundle install --quiet --force-cleanup --force --zap --file="$BREWFILE"
 }
 
+reload_rex() (
+  command -v rex >/dev/null || return 0
+
+  # Home Manager applies local config even when the shell is connected to a remote Rex server.
+  unset REX_SERVER
+  rex --autostart=false server status >/dev/null 2>&1 || return 0
+
+  if ! quiet_step "Reloading Rex config" rex --autostart=false config reload; then
+    gum style --foreground "$warning" "  ! Home Manager applied, but Rex config reload failed; continuing" >&2
+  fi
+)
+
 apply_home_manager() {
   quiet_step "Applying Home Manager" home-manager switch --flake "path:$REPO_DIR"
+  reload_rex
 }
 
 sync_shell() {

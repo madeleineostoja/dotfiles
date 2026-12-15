@@ -74,10 +74,11 @@ This runs the complete updater:
 1. Homebrew/cask/MAS update, upgrade, and reconciliation
 2. Nix input update
 3. Home Manager switch
-4. `mise install`
-5. `mise upgrade`
+4. Rex config reload if the local server is running
+5. `mise install`
+6. `mise upgrade`
 
-Use `sys update --shell` for only Nix and mise, or `sys update --apps` for only Homebrew and Mac App Store applications.
+Use `sys update --shell` to skip application updates, or `sys update --apps` to run only application updates.
 
 `flake.lock` is local and ignored. Bootstrap creates it with current inputs, ordinary rebuilds retain those local pins, and `sys update` advances them without creating repository changes.
 
@@ -106,7 +107,7 @@ This removes stale Homebrew artifacts and cache files, then optimises the Nix st
 - Both sync and update accept `--shell --apps` together.
 - `sys cleanup` reclaims disk space without updating or reconciling dependencies.
 
-After updating Rex extensions, run `rex config check && rex config reload` to load them in a running Rex server.
+When `sys sync` or `sys update` applies Home Manager, it reloads the config and extensions in a running local Rex server. It skips the reload if Rex is missing or stopped. If the reload fails, `sys` warns and continues.
 
 To roll back a Home Manager generation without updating inputs:
 
