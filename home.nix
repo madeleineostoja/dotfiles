@@ -61,7 +61,7 @@ in
   # Config files
   home.file = {
     ".config/rex/init.lua".source = mkLink "configs/rex.lua";
-    ".config/rex/annotate".source = "${rex-extensions}/extensions/annotate";
+    ".config/rex/add-to-chat".source = "${rex-extensions}/extensions/add-to-chat";
     ".config/rex/worktrees".source = "${rex-extensions}/extensions/worktrees";
     ".config/rex/themes/catppuccin-${config.catppuccin.flavor}.conf".source =
       "${config.catppuccin.sources.ghostty}/catppuccin-${config.catppuccin.flavor}.conf";
