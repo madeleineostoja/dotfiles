@@ -21,6 +21,8 @@ cask "risenxxx/tap/frame-player"
 
 # Development
 cask "rex-app"
+tap "rednafi/rexdiff", "https://github.com/rednafi/rexdiff"
+cask "rednafi/rexdiff/rexdiff", trusted: true, postinstall: "/opt/homebrew/bin/rexdiff install"
 cask "zed"
 cask "orbstack"
 cask "godot"

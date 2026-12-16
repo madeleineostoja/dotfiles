@@ -62,7 +62,7 @@ in
   home.file = {
     ".config/rex/init.lua".source = mkLink "configs/rex.lua";
     ".config/rex/add-to-chat".source = "${rex-extensions}/extensions/add-to-chat";
-    ".config/rex/worktrees".source = "${rex-extensions}/extensions/worktrees";
+    ".config/rex/repositories".source = "${rex-extensions}/extensions/repositories";
     ".config/rex/themes/catppuccin-${config.catppuccin.flavor}.conf".source =
       "${config.catppuccin.sources.ghostty}/catppuccin-${config.catppuccin.flavor}.conf";
     ".hammerspoon/init.lua".source = mkLink "configs/hammerspoon.lua";
