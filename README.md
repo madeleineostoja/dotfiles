@@ -74,6 +74,7 @@ This runs the complete updater:
 2. Nix input update
 3. Home Manager switch
 4. Rex config reload if the local server is running
+5. Pi extension updates, including Pipkin
 
 Use `sys update --shell` to skip application updates, or `sys update --apps` to run only application updates.
 
@@ -81,7 +82,7 @@ Use `sys update --shell` to skip application updates, or `sys update --apps` to 
 
 ### Pi
 
-Home Manager installs Pi from its [official stable flake](https://github.com/earendil-works/pi/tree/stable), independently of the version packaged in nixpkgs. Run `sys update --shell` to update Pi along with the other Nix inputs. Use `pi update --extensions` separately for installed extensions.
+Home Manager installs Pi from its [official stable flake](https://github.com/earendil-works/pi/tree/stable), independently of the version packaged in nixpkgs. `sys update --shell` updates Pi and then its extensions. To update extensions independently, run `pi update --extensions --no-approve`. Home Manager rollbacks do not revert extension updates.
 
 ### On demand
 
@@ -98,7 +99,7 @@ This removes stale Homebrew artifacts and cache files, then optimises the Nix st
 - `sys sync --shell` updates the `agents` and `rex-extensions` inputs and applies Home Manager.
 - `sys update` performs the complete quarterly update.
 - `sys update --apps` updates Homebrew, upgrades Homebrew and MAS applications, and reconciles the Brewfile.
-- `sys update --shell` updates every Nix input and applies Home Manager.
+- `sys update --shell` updates every Nix input, applies Home Manager, and updates Pi extensions.
 - Both sync and update accept `--shell --apps` together.
 - `sys cleanup` reclaims disk space without updating or reconciling dependencies.
 

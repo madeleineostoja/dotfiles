@@ -26,7 +26,7 @@ Commands:
 
 Filters for sync and update:
   --shell   Apply Home Manager and reload Rex if running.
-            Update also upgrades all Nix inputs.
+            Update also upgrades all Nix inputs and Pi extensions.
   --apps    Reconcile Homebrew and Mac App Store applications; update also upgrades them.
 
 Sync advances only the agents and rex-extensions inputs; update advances all Nix inputs.
@@ -212,6 +212,12 @@ run_update() {
     section "Nix"
     quiet_step "Updating flake inputs" nix flake update --flake "path:$REPO_DIR"
     apply_home_manager
+
+    section "Pi"
+    (
+      cd "$HOME"
+      quiet_step "Updating Pi extensions" "$HOME/.nix-profile/bin/pi" update --extensions --no-approve
+    )
   fi
 
   finish "System update"
