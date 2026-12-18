@@ -43,10 +43,6 @@ read -r
 
 "$HOME/.nix-profile/bin/sys" sync --apps || \
   fail "application sync failed; confirm the Brewfile apps are available to this App Store account."
-(
-  cd "$HOME"
-  mise install
-)
 "$REPO_DIR/scripts/defaults.sh"
 
 if ! gh auth status --hostname github.com >/dev/null 2>&1; then

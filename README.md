@@ -4,9 +4,8 @@ Personal Mac configuration
 
 ## Stack
 
-- **Nix + Home Manager** — CLI tools, shell configuration, user launch agents, and managed links
+- **Nix + Home Manager** — CLI tools, language runtimes, shell configuration, user launch agents, and managed links
 - **Homebrew + MAS** — GUI applications, fonts, and Mac App Store applications
-- **mise** — language runtimes and personal ecosystem CLIs
 
 ## First-time setup
 
@@ -19,7 +18,7 @@ cd ~/dotfiles
 ./scripts/bootstrap.sh
 ```
 
-`bootstrap.sh` requires macOS on Apple Silicon, user `mads`, `/Users/mads`, a completed CLT installation, and this repository at `~/dotfiles`. It installs Homebrew and Determinate Nix only when absent, applies the locked Home Manager configuration, reconciles Brew and MAS, installs mise tools, applies macOS defaults, and starts GitHub HTTPS authentication.
+`bootstrap.sh` requires macOS on Apple Silicon, user `mads`, `/Users/mads`, a completed CLT installation, and this repository at `~/dotfiles`. It installs Homebrew and Determinate Nix only when absent, applies the locked Home Manager configuration, reconciles Brew and MAS, applies macOS defaults, and starts GitHub HTTPS authentication.
 
 Home Manager conflicts are saved with a timestamped `home-manager-backup-*` suffix; review those files before deleting them. Homebrew environment setup is managed in Home Manager's Zsh profile—bootstrap never modifies `~/.zprofile`.
 
@@ -75,8 +74,6 @@ This runs the complete updater:
 2. Nix input update
 3. Home Manager switch
 4. Rex config reload if the local server is running
-5. `mise install`
-6. `mise upgrade`
 
 Use `sys update --shell` to skip application updates, or `sys update --apps` to run only application updates.
 
@@ -84,9 +81,7 @@ Use `sys update --shell` to skip application updates, or `sys update --apps` to 
 
 ### Pi
 
-Pi is installed through mise as `npm:@earendil-works/pi-coding-agent`, using mise-managed Node rather than a Nix-bundled runtime. Run `pi update` to upgrade only Pi through mise, or `sys update --shell` to upgrade it with the other mise tools. Run `pi update --extensions` separately to update installed Pi extensions.
-
-To migrate an existing Nix installation, run `sys sync --shell`. This removes the Home Manager package and installs Pi through mise. Open a new shell afterward. Configuration, credentials, sessions, and extensions in `~/.pi/agent/` are preserved.
+Home Manager installs Pi from its [official stable flake](https://github.com/earendil-works/pi/tree/stable), independently of the version packaged in nixpkgs. Run `sys update --shell` to update Pi along with the other Nix inputs. Use `pi update --extensions` separately for installed extensions.
 
 ### On demand
 
@@ -100,10 +95,10 @@ This removes stale Homebrew artifacts and cache files, then optimises the Nix st
 
 - `sys sync` runs both the shell and application syncs.
 - `sys sync --apps` reconciles only the Brewfile's Homebrew and MAS declarations.
-- `sys sync --shell` updates the `agents` and `rex-extensions` inputs, applies Home Manager, and installs and prunes mise tools.
+- `sys sync --shell` updates the `agents` and `rex-extensions` inputs and applies Home Manager.
 - `sys update` performs the complete quarterly update.
 - `sys update --apps` updates Homebrew, upgrades Homebrew and MAS applications, and reconciles the Brewfile.
-- `sys update --shell` updates every Nix input, applies Home Manager, and installs and upgrades mise tools.
+- `sys update --shell` updates every Nix input and applies Home Manager.
 - Both sync and update accept `--shell --apps` together.
 - `sys cleanup` reclaims disk space without updating or reconciling dependencies.
 
@@ -117,9 +112,7 @@ home-manager switch --rollback
 
 ## Common operations
 
-**Add a native CLI tool:** add it to `home.packages` in `home.nix`, or use its Home Manager module in the relevant file under `modules/`, then run `sys sync --shell`.
-
-**Add a global language runtime or personal ecosystem CLI:** edit `programs.mise.globalConfig` in `modules/mise.nix`, then run `sys sync --shell`.
+**Add a CLI tool or global runtime:** add it to `home.packages` in `home.nix`, or use its Home Manager module in the relevant file under `modules/`, then run `sys sync --shell`.
 
 **Add a GUI or App Store app:** add a `cask` or `mas` entry to `Brewfile`, then run `sys sync --apps`.
 
@@ -140,7 +133,7 @@ nix profile diff-closures --profile ~/.local/state/nix/profiles/home-manager
 
 ## Ownership boundaries
 
-Workstation tools such as `bat`, `ripgrep`, `fd`, `fzf`, `mas`, and `shellcheck` belong in Nix. Node, pnpm, Python, and personal npm CLIs belong in mise. A repository's build, test, and runtime tooling belongs in that repository's `devDependencies`.
+Nix supplies workstation tools and everyday defaults for Node, pnpm, Python, and uv. Each repository provisions its own required runtimes, build tools, and test dependencies.
 
 Databases, queues, Redis-like services, and other stateful development services are never host installs. Repositories own them through platform simulators, disposable remote resources, or project-scoped OrbStack containers. Worktrunk creates worktrees only; repositories must work the same with a plain `git worktree add`.
 

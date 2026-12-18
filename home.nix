@@ -3,6 +3,7 @@
   pkgs,
   user,
   agents,
+  pi,
   rex-extensions,
   ...
 }:
@@ -43,7 +44,6 @@ in
   imports = [
     ./modules/editor.nix
     ./modules/git.nix
-    ./modules/mise.nix
     ./modules/shell.nix
     ./modules/ssh.nix
   ];
@@ -55,6 +55,11 @@ in
     fd
     dust
     gh
+    nodejs_26
+    pnpm_12
+    python3
+    uv
+    pi.packages.${pkgs.stdenv.hostPlatform.system}.default
     sysCommand
   ];
 
